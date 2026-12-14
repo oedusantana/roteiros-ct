@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"></head><body>
+<title>Lançamento CT Guto Dulinski</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  
+  :root{
+    --bg:#0b0d10;
+    --card:#171420;
+    --borda:#322b45;
+    --fg:#f3eefa;
+    --fg-suave:#b4abc6;
+    --lima:#d4af37;
+    --lima-texto:#e6c55c;
+    --lima-sobre:#0b0d10;
+    --chip:#221c31;
+    --fala-bd:#453a63;
+    --conf:#e6c24a;
+    --s-lista:#5a0087;
+    --s-mito:#3b2a78;
+    --s-exec:#7a1f6b;
+    --s-vinculo:#4a3a5c;
+    --s-carrossel:#46453f;
+    --tag-fg:#f3eeea;
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f8f1e4;
+      --card:#fffaf2;
+      --borda:#e2d6c2;
+      --fg:#1a1420;
+      --fg-suave:#625870;
+      --lima-texto:#5a0087;
+      --chip:#efe4d2;
+      --fala-bd:#cbbda6;
+      --conf:#8a6500;
+      color-scheme:light;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#f8f1e4; --card:#fffaf2; --borda:#e2d6c2; --fg:#1a1420; --fg-suave:#625870;
+    --lima-texto:#5a0087; --chip:#efe4d2; --fala-bd:#cbbda6; --conf:#8a6500; color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 64px;}
+  h1,h2,h3{margin:0;text-wrap:balance;}
+  h1,h2{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;letter-spacing:.01em;}
+  .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;}
+  .topo,.aviso,.regras,.filtros,.lista{max-width:760px;margin-inline:auto;}
+  .topo{margin-bottom:20px;}
+  .eyebrow{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lima-texto);margin-bottom:8px;}
+  .topo h1{font-size:clamp(34px,8vw,52px);line-height:1;color:var(--fg);text-transform:uppercase;}
+  .topo p{color:var(--fg-suave);font-size:15px;line-height:1.55;margin:12px 0 0;max-width:62ch;}
+  .resumo{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .resumo .item{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:10px 14px;font-size:13px;flex:1 1 120px;min-width:0;}
+  .resumo .item b{display:block;font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-size:28px;line-height:1;color:var(--lima-texto);margin-bottom:2px;font-variant-numeric:tabular-nums;}
+  .regras{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;margin-bottom:16px;}
+  .regras h2{font-size:24px;text-transform:uppercase;margin-bottom:10px;}
+  .regras ol{margin:0;padding-left:22px;font-size:14.5px;line-height:1.55;}
+  .regras li{margin-bottom:6px;}
+  .regras li b{color:var(--lima-texto);}
+  .aviso{background:var(--chip);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:1.55;margin-bottom:16px;}
+  .aviso b{color:var(--lima-texto);}
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);padding-block:10px;background:var(--bg);z-index:5;margin-bottom:6px;}
+  .filtro{border:1.5px solid var(--borda);background:var(--chip);color:var(--fg);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;font-family:"Hanken Grotesk",-apple-system,sans-serif;}
+  .filtro:focus-visible,.copiar:focus-visible{outline:2px solid var(--lima-texto);outline-offset:2px;}
+  .filtro.ativo{background:var(--lima);border-color:var(--lima);color:var(--lima-sobre);}
+  .lista{display:flex;flex-direction:column;gap:16px;}
+  .card{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:18px 18px 20px;min-width:0;}
+  .numero{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-weight:700;font-size:12px;letter-spacing:.04em;color:var(--fg-suave);}
+  .card h2{font-size:28px;line-height:1.05;margin-top:6px;color:var(--fg);text-transform:uppercase;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:4px 9px;border-radius:999px;color:var(--tag-fg);white-space:nowrap;}
+  .tag.meta{background:var(--chip);color:var(--fg);font-weight:600;white-space:normal;}
+  .tag.s-lista{background:var(--s-lista);} .tag.s-mito{background:var(--s-mito);} .tag.s-exec{background:var(--s-exec);} .tag.s-vinculo{background:var(--s-vinculo);} .tag.s-carrossel{background:var(--s-carrossel);}
+  .gancho{background:var(--chip);border-left:3px solid var(--lima);border-radius:6px;padding:10px 12px;font-size:14.5px;margin:14px 0 4px;font-style:italic;}
+  .card h3{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-suave);margin:16px 0 6px;font-weight:500;}
+  .card ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.55;}
+  .card ol li{margin-bottom:6px;}
+  .fala{border:1px dashed var(--fala-bd);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5;color:var(--fg-suave);font-style:italic;}
+  .cta{background:var(--lima);color:var(--lima-sobre);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5;}
+  .cta b{font-weight:700;}
+  .obs{font-size:12.5px;color:var(--fg-suave);margin-top:12px;line-height:1.55;}
+  .obs b{color:var(--fg);}
+  .cena{margin:0;display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:8px 14px;font-size:14px;line-height:1.5;}
+  .cena dt{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--lima-texto);padding-top:2px;}
+  .cena dd{margin:0;padding-bottom:8px;border-bottom:1px solid var(--borda);min-width:0;}
+  .cena dd:last-of-type{border-bottom:0;}
+  @media (max-width:520px){.cena{grid-template-columns:minmax(0,1fr);gap:2px;}.cena dd{margin-bottom:8px;}}
+  .setup{max-width:760px;margin:0 auto 16px;background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;}
+  .setup h2{font-size:24px;text-transform:uppercase;margin-bottom:10px;}
+  .setup ul{margin:0;padding-left:20px;font-size:14.5px;line-height:1.55;}
+  .setup li{margin-bottom:6px;}
+  .setup li b{color:var(--lima-texto);}
+  .dia{max-width:760px;margin:0 auto 24px;}
+  .dia h2,.h2c{font-size:30px;text-transform:uppercase;margin:0 0 10px;}
+  .topo2{max-width:760px;margin:8px auto 0;}
+  .bloco{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;margin-bottom:12px;min-width:0;}
+  .bt{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px;color:var(--fg);}
+  .setupb{background:var(--chip);border-left:3px solid var(--lima);border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.5;margin-bottom:10px;}
+  .takes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .take label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;}
+  .take input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--lima);}
+  .take input:focus-visible{outline:2px solid var(--lima-texto);outline-offset:2px;}
+  .tk{display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.5;min-width:0;}
+  .mt{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11px;color:var(--fg-suave);}
+  .ln{display:block;color:var(--fg-suave);font-size:13.5px;}
+  .ln i{font-style:normal;font-weight:700;color:var(--fg);}
+  .it{margin:2px 0 2px;padding-left:20px;font-size:13.5px;color:var(--fg-suave);}
+  .take input:checked + .tk{opacity:.5;}
+  .take input:checked + .tk b{text-decoration:line-through;}
+  .nb{font-size:13.5px;color:var(--fg-suave);line-height:1.55;margin:10px 0 0;}
+  .takes.fora li{font-size:14px;line-height:1.5;color:var(--fg-suave);}
+  .takes.fora li b{color:var(--fg);}
+  .conf{color:var(--conf);font-weight:600;font-style:normal;}
+  footer{max-width:760px;margin:28px auto 0;font-size:12.5px;color:var(--fg-suave);text-align:center;line-height:1.55;}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+
+  
+  .nota{margin-top:12px;border:1px dashed var(--lima-texto);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5;background:var(--chip);color:var(--fg);min-width:0;overflow-wrap:anywhere;}
+  .nota::before{content:"Nota técnica";display:block;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--lima-texto);margin-bottom:4px;}
+  .nota:empty{display:none;}
+  .nota-g{max-width:760px;margin:0 auto 16px;}
+  .editando .nota:empty{display:block;}
+  .editando .nota:empty::before{content:attr(data-ph);color:var(--fg-suave);font-weight:500;margin:0;text-transform:none;letter-spacing:0;font-family:"Hanken Grotesk",-apple-system,sans-serif;font-size:13.5px;}
+  .editando [data-e]{outline:1px dashed var(--fala-bd);outline-offset:3px;border-radius:3px;cursor:text;}
+  .editando [data-e].mod{outline:1px solid var(--conf);}
+  .editando [data-e]:focus{outline:2px solid var(--lima-texto);}
+  .editando{padding-bottom:140px;}
+  .edbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--borda);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:13px;}
+  .edbar[hidden]{display:none;}
+  .edbar .st{flex:1 1 220px;min-width:0;color:var(--fg-suave);line-height:1.4;}
+  .edbar .st b{color:var(--conf);}
+  .edb{border:1.5px solid var(--borda);background:var(--chip);color:var(--fg);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;font-family:"Hanken Grotesk",-apple-system,sans-serif;}
+  .edb.pri{background:var(--lima);border-color:var(--lima);color:var(--lima-sobre);}
+  .edb:disabled{opacity:.45;cursor:not-allowed;}
+  .edb:focus-visible{outline:2px solid var(--lima-texto);outline-offset:2px;}
+  .edbar.so-botao{left:auto;right:16px;border:1px solid var(--borda);border-radius:999px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:6px;}
+  .hist{max-width:760px;margin:28px auto 0;background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;}
+  .hist h2{font-size:24px;text-transform:uppercase;margin-bottom:10px;}
+  .hist .vazio{color:var(--fg-suave);font-size:13.5px;margin:0;}
+  .hrow{border-top:1px solid var(--borda);padding-block:10px;font-size:13.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere;}
+  .hrow:first-of-type{border-top:0;}
+  .hrow .onde{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--lima-texto);margin-bottom:4px;}
+  .hrow .antes{color:var(--fg-suave);text-decoration:line-through;}
+  .hrow .depois{color:var(--fg);}
+  .edlink{display:block;max-width:760px;margin:10px auto 0;text-align:center;font-size:12px;color:var(--fg-suave);text-decoration:none;opacity:.7;}
+  .edlink:hover{opacity:1;text-decoration:underline;}
+  .edbar .sair{font-size:12px;color:var(--fg-suave);}
+
+  
+  h1,h2,.card h2{font-weight:400;letter-spacing:.02em;}
+  .resumo .item b{font-family:"Hanken Grotesk",sans-serif;font-weight:700;}
+  .takes:not(.fora){gap:0;border:1px solid var(--borda);border-radius:8px;overflow:hidden;}
+  .takes:not(.fora) > li.take{padding:14px 14px;border-bottom:2px solid var(--borda);}
+  .takes:not(.fora) > li.take:last-child{border-bottom:0;}
+  .takes:not(.fora) > li.take:nth-child(even){background:var(--chip);}
+  .takes:not(.fora) > li.take:nth-child(odd){background:var(--card);}
+  .cab{background:#fff;color:#111;margin:-18px -18px 14px;padding:16px 18px 14px;border-radius:7px 7px 0 0;border-bottom:4px solid var(--lima);}
+  .cab .numero{color:#555;}
+  .cab h2{color:#111;}
+  .cab .tag.meta{background:#ececec;color:#111;}
+  .cab .escolha label{background:#f3f3f3;color:#111;border-color:#c9c9c9;}
+  .card.escolhido .cab .escolha label{border-color:var(--lima);}
+  .naogrv{background:var(--chip);border:1px dashed var(--borda);border-radius:8px;padding:4px 14px 12px;margin-top:16px;}
+  .naogrv .rot{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--lima-texto);margin:10px 0 0;}
+  .naogrv .cena dd,.naogrv .obs{background:transparent;}
+  .tk > b{display:block;background:#fff;color:#111;padding:8px 10px 2px;border-radius:6px 6px 0 0;font-size:15px;}
+  .tk > .mt{display:block;background:#fff;color:#555;padding:0 10px 8px;border-radius:0 0 6px 6px;border-bottom:3px solid var(--lima);margin-bottom:6px;}
+  .take input:checked + .tk b{color:#777;}
+  .escolha{margin:14px 0 2px;}
+  .escolha label{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;cursor:pointer;padding:10px 12px;border:1.5px solid var(--borda);border-radius:8px;background:var(--chip);min-width:0;}
+  .escolha input{width:20px;height:20px;accent-color:var(--lima);flex:none;}
+  .card.escolhido{border-color:var(--lima);box-shadow:0 0 0 1px var(--lima);}
+  .card.escolhido .escolha label{border-color:var(--lima);}
+  .painel{max-width:760px;margin:0 auto 16px;background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;}
+  .painel h2{font-size:22px;text-transform:uppercase;margin-bottom:8px;}
+  .painel p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--fg-suave);}
+  .painel ul{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.55;}
+  .painel .acoes{display:flex;gap:8px;flex-wrap:wrap;}
+  .painel button{border:1.5px solid var(--borda);background:var(--chip);color:var(--fg);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .painel button:focus-visible{outline:2px solid var(--lima-texto);outline-offset:2px;}
+
+  .cena.linha dt.passo{grid-column:1/-1;background:var(--chip);color:var(--fg);padding:7px 10px;border-radius:6px;margin-top:12px;font-size:12px;letter-spacing:.05em;}
+  .cena.linha dt.t-fala{color:var(--lima-texto);}
+  .cena.linha dt.t-tela{color:var(--conf);}
+  .cena.linha dt.t-img{color:var(--fg-suave);}
+  .cena.linha dd{white-space:pre-line;}
+  .painel .status{font-size:12px;color:var(--fg-suave);margin-top:8px;min-height:1em;}
+  .acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;}
+  .acc > summary::-webkit-details-marker{display:none;}
+  .acc > summary::after{content:"+";font-family:"JetBrains Mono",ui-monospace,monospace;font-size:22px;font-weight:700;color:var(--lima-texto);flex:none;}
+  .acc[open] > summary::after{content:"\2212";}
+  .acct{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.01em;color:var(--fg);}
+  .accb{margin-top:10px;}
+  .regras,.setup{padding:8px 18px;}
+  .dia{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:8px 18px;}
+  .topo h1{font-size:clamp(26px,6.4vw,40px);}
+  .topo p{color:#fff;max-width:none;}
+  @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .topo p{color:var(--fg);}}
+  :root[data-theme="light"] .topo p{color:var(--fg);}
+  .card h2{font-size:20px;line-height:1.1;}
+  .h2c{font-size:24px;}
+</style>
+<div class="topo">
+  <div class="eyebrow">CT Guto Dulinski · Leme · Vídeos do lançamento</div>
+  <h1>Inauguração 16 de janeiro: o que gravar e quando postar</h1>
+  <p>41 roteiros para Reels e Stories, da data oficial até o dia seguinte. A gravação começa terça, 15/12, pela ordem do "Dia de gravação". Marque "Já gravado" em cada card: a marcação é vista por toda a equipe.</p>
+  <div class="resumo"><div class="item"><b>4</b>Anúncio</div><div class="item"><b>8</b>Programação</div><div class="item"><b>11</b>Parceiros</div><div class="item"><b>12</b>Contagem</div><div class="item"><b>4</b>Viralizar</div><div class="item"><b>2</b>Reta final</div></div>
+</div>
+<div class="painel" id="painel-escolha">
+  <h2>Já gravados</h2>
+  <p id="escolha-vazia">Nada gravado ainda.</p>
+  <ul id="escolha-lista" hidden></ul>
+  <div class="acoes"><button type="button" id="copiar-escolha">Copiar a lista</button><button type="button" id="limpar-escolha">Limpar marcações</button></div>
+  <div class="status" id="escolha-status"></div>
+</div>
+<div class="aviso"><b>Antes de gravar:</b> vertical 9:16, lente 1x limpa, lapela ligada (teste 5 segundos e ouça), sol no rosto e nunca nas costas. Rosto e texto longe das bordas: o Instagram cobre a base e a lateral direita. Camisa do CT. Alegria vale mais que fala decorada.</div>
+<div class="nota nota-g" data-ph="Acrescentar nota geral para a equipe"></div>
+<section class="dia" id="dia"><details class="acc"><summary><span class="acct">Dia de gravação: terça 15/12</span></summary><div class="accb"><p class="nb">Cerca de 2 a 3 horas [ESTIMATIVA]. Parceiros, Jair e convidados são gravados depois, cada um na sua data.</p><div class="bloco"><h3 class="bt">Bloco 1: publicar primeiro (Guto e Edu)</h3><ul class="takes"><li class="take"><label><input type="checkbox" id="t-AN01" data-k="AN01"><span class="tk"><b>AN01 · A data é oficial</b> <span class="mt">Guto · 25 s</span><span class="ln"><i>Abre falando:</i> Anota aí: dia 16 de janeiro.</span><span class="ln"><i>Ação:</i> Guto escreve 16/01 na areia com o dedo e olha para a câmera.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-AN02" data-k="AN02"><span class="tk"><b>AN02 · Guto e Edu avisam juntos</b> <span class="mt">Guto + Edu · 30 s</span><span class="ln"><i>Abre falando:</i> Guto: Conta para eles. Edu: Não, conta você.</span><span class="ln"><i>Ação:</i> Os dois lado a lado, um empurrando a câmera para o outro, rindo.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-AN03" data-k="AN03"><span class="tk"><b>AN03 · A programação em 30 segundos</b> <span class="mt">Guto · 35 s</span><span class="ln"><i>Abre falando:</i> Sabe o que vai acontecer no dia 16? Vem comigo.</span><span class="ln"><i>Ação:</i> Guto começa a andar olhando para a câmera.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-AN04" data-k="AN04"><span class="tk"><b>AN04 · Onde vai ser</b> <span class="mt">Edu · 20 s</span><span class="ln"><i>Abre falando:</i> Não tem como errar.</span><span class="ln"><i>Ação:</i> Edu no calçadão, vira a câmera e mostra a praia.</span></span></label></li></ul><div class="nota" data-ph="Acrescentar nota"></div></div><div class="bloco"><h3 class="bt">Bloco 2: contagem regressiva inteira, em sequência</h3><ul class="takes"><li class="take"><label><input type="checkbox" id="t-CD01" data-k="CD01"><span class="tk"><b>CD01 · Faltam 30 dias</b> <span class="mt">Guto · 8 s</span><span class="ln"><i>Abre falando:</i> Faltam trinta dias!</span><span class="ln"><i>Ação:</i> Guto aparece de baixo do quadro, num pulo.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD02" data-k="CD02"><span class="tk"><b>CD02 · Faltam 20 dias</b> <span class="mt">Guto · 8 s</span><span class="ln"><i>Abre falando:</i> Vinte dias! Já treinou o saque?</span><span class="ln"><i>Ação:</i> Saque viagem em direção ao lado da câmera.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD03" data-k="CD03"><span class="tk"><b>CD03 · Faltam 15 dias</b> <span class="mt">Guto + Edu · 10 s</span><span class="ln"><i>Abre falando:</i> Edu: Ano novo. Guto: CT novo! Faltam quinze dias.</span><span class="ln"><i>Ação:</i> Os dois brindando com água de coco.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD04" data-k="CD04"><span class="tk"><b>CD04 · Faltam 10 dias</b> <span class="mt">Guto · 8 s</span><span class="ln"><i>Abre falando:</i> Dez dias!</span><span class="ln"><i>Ação:</i> Guto mostra os dez dedos e faz uma defesa mergulhando.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD05" data-k="CD05"><span class="tk"><b>CD05 · Falta 1 semana</b> <span class="mt">Guto · 8 s</span><span class="ln"><i>Abre falando:</i> Sábado que vem é aqui!</span><span class="ln"><i>Ação:</i> Guto aponta para o chão, depois abre os braços.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD06" data-k="CD06"><span class="tk"><b>CD06 · Faltam 6 dias</b> <span class="mt">Guto · 6 s</span><span class="ln"><i>Abre falando:</i> Seis!</span><span class="ln"><i>Ação:</i> Seis toques rápidos na bola, corta no sexto.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD07" data-k="CD07"><span class="tk"><b>CD07 · Faltam 5 dias</b> <span class="mt">Edu · 6 s</span><span class="ln"><i>Abre falando:</i> Cinco! E eu ainda não achei minha dupla.</span><span class="ln"><i>Ação:</i> Edu olhando para os lados, sozinho.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD08" data-k="CD08"><span class="tk"><b>CD08 · Faltam 4 dias</b> <span class="mt">Guto · 6 s</span><span class="ln"><i>Abre falando:</i> Quatro dias!</span><span class="ln"><i>Ação:</i> Cortada na rede.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD09" data-k="CD09"><span class="tk"><b>CD09 · Faltam 3 dias</b> <span class="mt">Guto · 6 s</span><span class="ln"><i>Abre falando:</i> Três!</span><span class="ln"><i>Ação:</i> Guto finca três bolas em fila na areia.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD10" data-k="CD10"><span class="tk"><b>CD10 · Faltam 2 dias</b> <span class="mt">Guto + professores · 8 s</span><span class="ln"><i>Abre falando:</i> Faltam dois dias!</span><span class="ln"><i>Ação:</i> Todos juntos gritando e levantando a mão.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-CD11" data-k="CD11"><span class="tk"><b>CD11 · É amanhã</b> <span class="mt">Guto · 10 s</span><span class="ln"><i>Abre falando:</i> É amanhã!</span><span class="ln"><i>Ação:</i> Guto finca a bandeira ou a última bola na areia, pôr do sol atrás.</span></span></label></li></ul><div class="nota" data-ph="Acrescentar nota"></div></div><div class="bloco"><h3 class="bt">Bloco 3: programação e viralização na quadra</h3><ul class="takes"><li class="take"><label><input type="checkbox" id="t-PR02" data-k="PR02"><span class="tk"><b>PR02 · Nova geração contra as antigas</b> <span class="mt">Guto · 25 s</span><span class="ln"><i>Abre falando:</i> Quem ganha: a molecada ou os cascudos?</span><span class="ln"><i>Ação:</i> Guto segurando a bola, cara de desafio.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-PR03" data-k="PR03"><span class="tk"><b>PR03 · Os convidados misteriosos</b> <span class="mt">Guto · 20 s</span><span class="ln"><i>Abre falando:</i> Tem gente grande vindo. Ainda não posso falar o nome.</span><span class="ln"><i>Ação:</i> Guto começa a falar um nome e tapa a própria boca. A edição põe três silhuetas com interrogação.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-PR07" data-k="PR07"><span class="tk"><b>PR07 · Torneio de side-out, só 12 duplas</b> <span class="mt">Guto · 25 s</span><span class="ln"><i>Abre falando:</i> Só doze duplas entram.</span><span class="ln"><i>Ação:</i> Guto mostra com as mãos e joga a bola para a câmera.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-PR08" data-k="PR08"><span class="tk"><b>PR08 · Clínica de domingo, convidado surpresa</b> <span class="mt">Guto · 25 s</span><span class="ln"><i>Abre falando:</i> E domingo ainda tem mais.</span><span class="ln"><i>Ação:</i> Guto aponta para o lado, onde a edição coloca uma silhueta.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-VI01" data-k="VI01"><span class="tk"><b>VI01 · Acerta o alvo: desafio do Guto</b> <span class="mt">Guto · 20 s</span><span class="ln"><i>Abre falando:</i> Se eu errar, sorteio a vergonha.</span><span class="ln"><i>Ação:</i> Cone do outro lado da quadra, Guto com a bola.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-VI04" data-k="VI04"><span class="tk"><b>VI04 · 25 anos de areia num minuto</b> <span class="mt">Guto · 45 s</span><span class="ln"><i>Abre falando:</i> Eu já ganhei muita coisa nessa areia. Faltava uma.</span><span class="ln"><i>Ação:</i> Close no rosto, voz calma.</span></span></label></li></ul><div class="nota" data-ph="Acrescentar nota"></div></div><div class="bloco"><h3 class="bt">Bloco 4: se der tempo</h3><ul class="takes"><li class="take"><label><input type="checkbox" id="t-PR01" data-k="PR01"><span class="tk"><b>PR01 · Abertura com a Bio Ritmo</b> <span class="mt">Guto (ideal: com professor da Bio Ritmo) · 25 s</span><span class="ln"><i>Abre falando:</i> O dia 16 começa cedo. E começa em dose dupla.</span><span class="ln"><i>Ação:</i> Guto entre duas quadras.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-PR06" data-k="PR06"><span class="tk"><b>PR06 · Futevôlei contra vôlei de praia</b> <span class="mt">Guto + um jogador de futevôlei · 25 s</span><span class="ln"><i>Abre falando:</i> Pé contra mão. Quem leva?</span><span class="ln"><i>Ação:</i> Bola no meio. De um lado embaixadinha, do outro toque.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-VI02" data-k="VI02"><span class="tk"><b>VI02 · Edu treinando para o torneio</b> <span class="mt">Edu + Guto · 30 s</span><span class="ln"><i>Abre falando:</i> Tenho uma semana para não passar vergonha.</span><span class="ln"><i>Ação:</i> Edu levando uma bolada ou errando a recepção.</span></span></label></li><li class="take"><label><input type="checkbox" id="t-PA06" data-k="PA06"><span class="tk"><b>PA06 · Parceiro: Val Redes</b> <span class="mt">Guto · 15 s</span><span class="ln"><i>Abre falando:</i> Sem isso aqui não tem jogo.</span><span class="ln"><i>Ação:</i> Guto puxa e testa a tensão da rede.</span></span></label></li></ul><div class="nota" data-ph="Acrescentar nota"></div></div></div></details></section>
+<section class="regras"><details class="acc"><summary><span class="acct">Calendário de postagem</span></summary><div class="accb"><ul><li><b>ter 15/12 (postar no mesmo dia)</b>: AN01 A data é oficial</li><li><b>qua 16/12</b>: AN02 Guto e Edu avisam juntos</li><li><b>qui 17/12</b>: CD01 Faltam 30 dias</li><li><b>sex 18/12</b>: AN03 A programação em 30 segundos</li><li><b>sáb 19/12</b>: PA01 Parceiro: Bio Ritmo Copacabana</li><li><b>seg 21/12</b>: AN04 Onde vai ser</li><li><b>ter 22/12</b>: PR01 Abertura com a Bio Ritmo</li><li><b>ter 22/12</b>: PA02 Parceiro: Da Guria Fit Premium</li><li><b>qua 23/12</b>: PR02 Nova geração contra as antigas</li><li><b>sáb 26/12</b>: PA03 Parceiro: Helpme Suplementos</li><li><b>dom 27/12</b>: CD02 Faltam 20 dias</li><li><b>seg 28/12 e repetir ao revelar cada nome</b>: PR03 Os convidados misteriosos</li><li><b>ter 29/12</b>: PR05 Rataria Sub-Óbito</li><li><b>qua 30/12</b>: PR06 Futevôlei contra vôlei de praia</li><li><b>qua 30/12</b>: PA04 Parceiro: DUB óculos</li><li><b>sex 01/01</b>: CD03 Faltam 15 dias</li><li><b>sáb 02/01</b>: PA05 Parceiro: Carretão</li><li><b>sáb 02/01</b>: VI01 Acerta o alvo: desafio do Guto</li><li><b>seg 04/01 e repetir 11/01</b>: PR07 Torneio de side-out, só 12 duplas</li><li><b>seg 04/01</b>: PA06 Parceiro: Val Redes</li><li><b>ter 05/01 e repetir 12/01</b>: PR08 Clínica de domingo, convidado surpresa</li><li><b>qua 06/01</b>: CD04 Faltam 10 dias</li><li><b>qui 07/01</b>: PA07 Parceiro: Jack, Leme Beach Point 23</li><li><b>sex 08/01</b>: PA08 Parceiros: Vôlei de Praia Oficial e Torneios de Vôlei de Praia</li><li><b>sex 08/01</b>: VI02 Edu treinando para o torneio</li><li><b>sáb 09/01, se confirmado</b>: PA09 Parceiro: Coquetel Glam</li><li><b>sáb 09/01</b>: CD05 Falta 1 semana</li><li><b>conforme chegar, até 10/01</b>: PR04 Eu vou (para convidado, atleta ou amigo)</li><li><b>dom 10/01</b>: CD06 Faltam 6 dias</li><li><b>seg 11/01</b>: CD07 Faltam 5 dias</li><li><b>seg 11/01</b>: VI03 Pai e filho, casal, amigos: quem vem com você</li><li><b>ter 12/01</b>: CD08 Faltam 4 dias</li><li><b>qua 13/01</b>: CD09 Faltam 3 dias</li><li><b>qua 13/01</b>: VI04 25 anos de areia num minuto</li><li><b>qui 14/01</b>: CD10 Faltam 2 dias</li><li><b>sex 15/01</b>: CD11 É amanhã</li><li><b>sex 15/01</b>: RF01 Montagem da arena</li><li><b>sáb 16/01, 7h</b>: CD12 É hoje</li><li><b>dom 17/01</b>: RF02 Melhores momentos</li><li><b>a cada parceiro fechado</b>: PA00 Molde: parceiro novo chegando</li><li><b>depois do ok da SportGather</b>: PA10 Parceria: Guto embaixador SportGather</li></ul><p>Um Reel por dia no máximo. Nos dias sem Reel, Stories com contador regressivo para 16/01, enquete e caixa de perguntas.</p></div></details></section>
+<section class="regras"><details class="acc"><summary><span class="acct">Como fazer o alcance crescer</span></summary><div class="accb"><ol><li><b>Publicação em colaboração (Collab)</b> com cada parceiro, convidado e com o Jair: o vídeo aparece para os seguidores dos dois.</li><li><b>Uma pergunta por vídeo</b> (pé ou mão, nova ou antiga, quem é a sua dupla) e resposta aos comentários na primeira hora.</li><li><b>Repost nos Stories</b> de todo mundo que marcar o CT, e pedir o mesmo a alunos e parceiros.</li><li><b>WhatsApp:</b> mandar o vídeo do dia, um a um ou nos grupos de alunos que já aceitaram receber. Sem disparo em massa.</li><li><b>Medir toda segunda:</b> visualizações, compartilhamentos e salvamentos. Repetir o formato que mais foi compartilhado. Viralizar não se garante; isto aumenta a chance.</li><li><b>Verba:</b> se houver, impulsionar o vídeo que já foi melhor no orgânico, não um novo.</li></ol></div></details></section>
+<div class="topo2"><h2 class="h2c">Os 41 roteiros</h2></div>
+<div class="filtros" id="filtros"><button class="filtro ativo" data-f="todos">Todos (41)</button><button class="filtro" data-f="an">Anúncio (4)</button><button class="filtro" data-f="pr">Programação (8)</button><button class="filtro" data-f="pa">Parceiros (11)</button><button class="filtro" data-f="cd">Contagem (12)</button><button class="filtro" data-f="vi">Viralizar (4)</button><button class="filtro" data-f="rf">Reta final (2)</button><button class="filtro" data-f="escolhidos">Gravados (<span id="qtd">0</span>)</button></div>
+<div class="lista" id="lista">
+<article class="card" data-s="an" data-id="an-1">
+<div class="cab">
+  <div class="numero">AN01 · ANÚNCIO · POSTAR TER 15/12 (POSTAR NO MESMO DIA)</div>
+  <h2>A data é oficial</h2>
+  <div class="tags"><span class="tag s-lista">Anúncio</span><span class="tag meta">Guto</span><span class="tag meta">25 s</span><span class="tag meta">areia do CT</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="an-1"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Anota aí: dia 16 de janeiro.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto escreve 16/01 na areia com o dedo e olha para a câmera.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>ANOTA AÍ: 16 DE JANEIRO</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Vai ser a inauguração do CT Guto Dulinski, aqui no Leme. Um dia inteiro de vôlei de praia, na areia, com a gente.</dd><dt class="t-img">Imagem / ação</dt><dd>Plano aberto do Guto em pé, rede e mar ao fundo.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>Inauguração do CT · Praia do Leme</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Segue o CT que eu vou revelar tudo aqui, um vídeo de cada vez.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>SÁBADO 16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>A data é oficial: sábado, 16 de janeiro de 2027, inauguração do CT Guto Dulinski na praia do Leme. Programação em ctgutodulinski.com.br/inauguracao</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> É o vídeo mais importante da campanha. Gravar 3 vezes. Publicar como Reel e fixar no topo do perfil.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="an" data-id="an-2">
+<div class="cab">
+  <div class="numero">AN02 · ANÚNCIO · POSTAR QUA 16/12</div>
+  <h2>Guto e Edu avisam juntos</h2>
+  <div class="tags"><span class="tag s-lista">Anúncio</span><span class="tag meta">Guto + Edu</span><span class="tag meta">30 s</span><span class="tag meta">areia do CT</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="an-2"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Guto: Conta para eles. Edu: Não, conta você.</dd><dt class="t-img">Imagem / ação</dt><dd>Os dois lado a lado, um empurrando a câmera para o outro, rindo.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>QUEM VAI CONTAR?</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Guto: O CT vai inaugurar. Edu: Com amistoso, desafio, torneio e quadra aberta. Guto: E no domingo ainda tem clínica.</dd><dt class="t-img">Imagem / ação</dt><dd>Câmera parada, plano médio, os dois gesticulando.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>AMISTOSO · DESAFIOS · TORNEIO · CLÍNICA</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Edu: Dia 16 de janeiro. Guto: Não marca nada!</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · NÃO MARCA NADA</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>A gente não aguentava mais guardar. Inauguração do CT em 16 de janeiro, no Leme. Quem vai com você? Marca aqui.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Tom leve. Se sair risada, deixar na edição.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="an" data-id="an-3">
+<div class="cab">
+  <div class="numero">AN03 · ANÚNCIO · POSTAR SEX 18/12</div>
+  <h2>A programação em 30 segundos</h2>
+  <div class="tags"><span class="tag s-lista">Anúncio</span><span class="tag meta">Guto</span><span class="tag meta">35 s</span><span class="tag meta">caminhando pela areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="an-3"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Sabe o que vai acontecer no dia 16? Vem comigo.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto começa a andar olhando para a câmera.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>O DIA 16 EM 30 SEGUNDOS</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Oito da manhã, abertura. Dez horas, amistoso de profissionais. Duas da tarde, a Velha Guarda em quadra. Três, futevôlei contra vôlei. Quatro, torneio de side-out. E depois, quadra livre.</dd><dt class="t-img">Imagem / ação</dt><dd>Um corte para cada horário, sempre apontando para um canto da arena.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>8h · 10h · 14h · 15h · 16h · depois quadra livre</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Qual desses você não perde? Comenta o horário.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>COMENTE O HORÁRIO</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Programação de sábado, 16/01: 8h abertura com o Time Bio Ritmo (alunos Bio Ritmo e convidados), 10h apresentação e amistoso, 14h desafio Rataria Sub-Óbito, 15h futevôlei x vôlei de praia, 16h torneio de side-out, depois quadras livres. Salva este vídeo.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> A abertura das 8h é para alunos da Bio Ritmo e convidados: não convidar o público geral para esse horário.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="an" data-id="an-4">
+<div class="cab">
+  <div class="numero">AN04 · ANÚNCIO · POSTAR SEG 21/12</div>
+  <h2>Onde vai ser</h2>
+  <div class="tags"><span class="tag s-lista">Anúncio</span><span class="tag meta">Edu</span><span class="tag meta">20 s</span><span class="tag meta">calçadão em frente ao Windsor Leme Hotel</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="an-4"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Não tem como errar.</dd><dt class="t-img">Imagem / ação</dt><dd>Edu no calçadão, vira a câmera e mostra a praia.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>ONDE VAI SER</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Avenida Atlântica, 746, no Leme. Em frente ao Windsor Leme Hotel. Desceu na areia, chegou.</dd><dt class="t-img">Imagem / ação</dt><dd>Caminhada contínua do calçadão até a quadra.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>Av. Atlântica, 746 · em frente ao Windsor Leme</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Manda este vídeo para quem vai com você.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>ENVIE PARA A SUA DUPLA</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Faixa de areia, Av. Atlântica, 746, Leme. Em frente ao Windsor Leme Hotel. Guarde este vídeo para o dia 16.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> O número é 746. Não gravar placa ou arte com 750.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pr" data-id="pr-1">
+<div class="cab">
+  <div class="numero">PR01 · PROGRAMAÇÃO · POSTAR TER 22/12</div>
+  <h2>Abertura com a Bio Ritmo</h2>
+  <div class="tags"><span class="tag s-mito">Programação</span><span class="tag meta">Guto (ideal: com professor da Bio Ritmo)</span><span class="tag meta">25 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pr-1"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>O dia 16 começa cedo. E começa em dose dupla.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto entre duas quadras.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>8H · DUAS QUADRAS AO MESMO TEMPO</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Às oito, o Time Bio Ritmo abre o CT: pilates numa quadra, funcional na outra.</dd><dt class="t-img">Imagem / ação</dt><dd>Imagens de apoio de alongamento e de um agachamento na areia.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>PILATES + FUNCIONAL com o Time Bio Ritmo</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Aluno Bio Ritmo, chama a sua turma.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>PARA ALUNOS BIO RITMO E CONVIDADOS</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Sábado, 16/01, às 8h: pilates e funcional na areia com o Time Bio Ritmo, para alunos da Bio Ritmo e convidados. @ marcar o perfil da Bio Ritmo Copacabana.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Pedir publicação em colaboração (Collab) com a Bio Ritmo.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pr" data-id="pr-2">
+<div class="cab">
+  <div class="numero">PR02 · PROGRAMAÇÃO · POSTAR QUA 23/12</div>
+  <h2>Nova geração contra as antigas</h2>
+  <div class="tags"><span class="tag s-mito">Programação</span><span class="tag meta">Guto</span><span class="tag meta">25 s</span><span class="tag meta">quadra, com bola</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pr-2"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Quem ganha: a molecada ou os cascudos?</dd><dt class="t-img">Imagem / ação</dt><dd>Guto segurando a bola, cara de desafio.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>NOVA GERAÇÃO x DAS ANTIGAS</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Às dez da manhã tem amistoso de profissionais: dois da nova geração contra dois das antigas. Vôlei de praia de alto nível, bem na sua frente.</dd><dt class="t-img">Imagem / ação</dt><dd>Três cortes de ataque e defesa do acervo de treinos.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>10H · AMISTOSO DE PROFISSIONAIS</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Deixa o seu palpite: nova ou antiga?</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>COMENTE: NOVA OU ANTIGA</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Sábado 10h no Leme. Dois da nova geração contra dois das antigas. Palpite nos comentários que a gente cobra depois.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Responder os comentários no mesmo dia.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pr" data-id="pr-3">
+<div class="cab">
+  <div class="numero">PR03 · PROGRAMAÇÃO · POSTAR SEG 28/12 E REPETIR AO REVELAR CADA NOME</div>
+  <h2>Os convidados misteriosos</h2>
+  <div class="tags"><span class="tag s-mito">Programação</span><span class="tag meta">Guto</span><span class="tag meta">20 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pr-3"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Tem gente grande vindo. Ainda não posso falar o nome.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto começa a falar um nome e tapa a própria boca. A edição põe três silhuetas com interrogação.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>QUEM VEM?</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Vou dar só uma dica: quem acompanha vôlei de praia conhece.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto faz sinal de segredo.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>? ? ?</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Chuta nos comentários quem você acha que é.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>QUEM VOCÊ CHUTA?</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Três convidados para o dia 16. Nomes em breve. Quem você quer ver na areia?</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> <span class="conf">[CONFIRMAR]</span> só falar a dica depois de ter pelo menos um convidado confirmado. Quando confirmar, o convidado grava &quot;eu vou&quot; (roteiro PR04).</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pr" data-id="pr-4">
+<div class="cab">
+  <div class="numero">PR04 · PROGRAMAÇÃO · POSTAR CONFORME CHEGAR, ATÉ 10/01</div>
+  <h2>Eu vou (para convidado, atleta ou amigo)</h2>
+  <div class="tags"><span class="tag s-mito">Programação</span><span class="tag meta">Convidado, no próprio celular</span><span class="tag meta">12 s</span><span class="tag meta">qualquer lugar</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pr-4"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Fala, galera! Aqui é o [nome].</dd><dt class="t-img">Imagem / ação</dt><dd>Selfie vertical, luz no rosto.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>EU VOU</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Dia 16 de janeiro eu vou estar na inauguração do CT do Guto, na praia do Leme.</dd><dt class="t-img">Imagem / ação</dt><dd>Sem outro movimento.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT GUTO DULINSKI · 16/01</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Te vejo lá!</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Confirmado: [nome] na inauguração do CT. Sábado, 16/01, no Leme.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Mandar este texto pelo WhatsApp para cada convidado. Postar em Collab com o perfil dele: é o que mais amplia o alcance, porque aparece para os seguidores dos dois.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pr" data-id="pr-5">
+<div class="cab">
+  <div class="numero">PR05 · PROGRAMAÇÃO · POSTAR TER 29/12</div>
+  <h2>Rataria Sub-Óbito</h2>
+  <div class="tags"><span class="tag s-mito">Programação</span><span class="tag meta">Jair (@cabeludovoleiraiz) + Guto</span><span class="tag meta">30 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pr-5"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Guto: Jair, aguenta um jogo inteiro? Jair: Aguentar eu aguento, só não garanto levantar depois.</dd><dt class="t-img">Imagem / ação</dt><dd>Os dois alongando de um jeito exagerado.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>RATARIA SUB-ÓBITO</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Guto: Dia 16, duas da tarde, a Velha Guarda em quadra. Jair: Dois quartetos, muita história e pouco joelho.</dd><dt class="t-img">Imagem / ação</dt><dd>Um saque propositalmente caprichado e a reação dos dois.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>14H · A VELHA GUARDA EM QUADRA</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Marca aquele amigo que jura que ainda joga.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>MARQUE O SEU VETERANO</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Desafio Rataria Sub-Óbito, sábado 16/01 às 14h. Jair Mazone, o Cabeludo do Raiz, e convidados. @cabeludovoleiraiz</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Maior potencial de compartilhamento pelo humor. Publicar em Collab com o Jair. Se não der para gravar junto, o Jair grava as falas dele no celular.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pr" data-id="pr-6">
+<div class="cab">
+  <div class="numero">PR06 · PROGRAMAÇÃO · POSTAR QUA 30/12</div>
+  <h2>Futevôlei contra vôlei de praia</h2>
+  <div class="tags"><span class="tag s-mito">Programação</span><span class="tag meta">Guto + um jogador de futevôlei</span><span class="tag meta">25 s</span><span class="tag meta">quadra com rede</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pr-6"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Pé contra mão. Quem leva?</dd><dt class="t-img">Imagem / ação</dt><dd>Bola no meio. De um lado embaixadinha, do outro toque.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FUTEVÔLEI x VÔLEI</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Dia 16, três da tarde, a gente tira essa dúvida na quadra.</dd><dt class="t-img">Imagem / ação</dt><dd>Três trocas de bola, corta antes do ponto acabar.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>15H · DESAFIO</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Vota aí: pé ou mão?</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>VOTE: PÉ OU MÃO</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>A briga mais antiga da praia, ao vivo no dia 16, às 15h. Pé ou mão? Vota e marca quem discorda de você.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Desafiantes <span class="conf">[CONFIRMAR]</span>. Se não houver jogador de futevôlei, o Guto grava sozinho e chama desafiantes nos comentários (depois de confirmar que aceita inscrição).</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pr" data-id="pr-7">
+<div class="cab">
+  <div class="numero">PR07 · PROGRAMAÇÃO · POSTAR SEG 04/01 E REPETIR 11/01</div>
+  <h2>Torneio de side-out, só 12 duplas</h2>
+  <div class="tags"><span class="tag s-mito">Programação</span><span class="tag meta">Guto</span><span class="tag meta">25 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pr-7"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Só doze duplas entram.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto mostra com as mãos e joga a bola para a câmera.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>SÓ 12 DUPLAS</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Dia 16, quatro da tarde, torneio de side-out: dupla contra dupla. Inscrição no próprio dia, para convidados e alunos do CT.</dd><dt class="t-img">Imagem / ação</dt><dd>Cortes de recepção, levantamento e ataque.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16H · TORNEIO DE SIDE-OUT</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Já escolheu a sua dupla? Marca agora.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>MARQUE A SUA DUPLA</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Torneio de side-out no sábado 16/01, às 16h. Limite de 12 duplas, para convidados e alunos do CT, inscrição durante o dia. Quer ser aluno? Chama no WhatsApp (21) 96466-2000.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Gera matrícula: quem quer jogar precisa ser aluno ou convidado.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pr" data-id="pr-8">
+<div class="cab">
+  <div class="numero">PR08 · PROGRAMAÇÃO · POSTAR TER 05/01 E REPETIR 12/01</div>
+  <h2>Clínica de domingo, convidado surpresa</h2>
+  <div class="tags"><span class="tag s-mito">Programação</span><span class="tag meta">Guto</span><span class="tag meta">25 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pr-8"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>E domingo ainda tem mais.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto aponta para o lado, onde a edição coloca uma silhueta.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>17/01 · CLÍNICA</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Clínica de vôlei de praia, dez da manhã, com um convidado surpresa ensinando técnica.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto demonstra uma manchete.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>10H · CONVIDADO SURPRESA · R$ 250,00</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Para garantir a sua vaga, chama o CT no WhatsApp.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>(21) 96466-2000</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Domingo, 17/01, 10h: clínica de vôlei de praia com convidado surpresa. Ingresso R$ 250,00. WhatsApp (21) 96466-2000.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> <span class="conf">[CONFIRMAR]</span> número de vagas e forma de pagamento. Só falar &quot;vagas limitadas&quot; se houver limite definido.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-0">
+<div class="cab">
+  <div class="numero">PA00 · PARCEIROS · POSTAR A CADA PARCEIRO FECHADO</div>
+  <h2>Molde: parceiro novo chegando</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Guto</span><span class="tag meta">15 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-0"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Chegou reforço no time.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto chama alguém para dentro do quadro.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>NOVO PARCEIRO</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>A [marca] está com a gente no CT e na inauguração.</dd><dt class="t-img">Imagem / ação</dt><dd>O representante entra, aperto de mão, produto na mão.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>Logo da marca</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Segue a [marca] e vem conhecer de perto no dia 16.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · SIGA @marca</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Bem-vinda, [marca]! Juntos no CT Guto Dulinski e na inauguração, dia 16/01.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Só gravar parceria já confirmada. Sempre em Collab com a marca.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-1">
+<div class="cab">
+  <div class="numero">PA01 · PARCEIROS · POSTAR SÁB 19/12</div>
+  <h2>Parceiro: Bio Ritmo Copacabana</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Guto + representante</span><span class="tag meta">20 s</span><span class="tag meta">areia ou unidade</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-1"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Treino de areia começa com corpo preparado.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto e professor fazendo um exercício juntos.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT + BIO RITMO</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>A Bio Ritmo Copacabana é parceira do CT e abre a nossa inauguração.</dd><dt class="t-img">Imagem / ação</dt><dd>Aperto de mão.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>BIO RITMO COPACABANA</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Dia 16, oito da manhã, com o Time Bio Ritmo.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · 8H</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Bio Ritmo Copacabana com o CT Guto Dulinski. E é ela que abre o dia 16.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Collab. Validar a fala com a Bio Ritmo.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-2">
+<div class="cab">
+  <div class="numero">PA02 · PARCEIROS · POSTAR TER 22/12</div>
+  <h2>Parceiro: Da Guria Fit Premium</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Guto + representante</span><span class="tag meta">20 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-2"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Saiu do jogo? Olha quem está te esperando.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto suado recebe o produto e experimenta.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT + DA GURIA</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>A Da Guria é parceira do CT e vai estar com a gente na inauguração.</dd><dt class="t-img">Imagem / ação</dt><dd>Close do produto e reação verdadeira.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>DA GURIA FIT PREMIUM</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Passa na tenda dela no dia 16.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · TENDA 6</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Da Guria Fit Premium na inauguração do CT, na tenda 6. Segue a parceira.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Não prometer benefício de saúde. Collab.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-3">
+<div class="cab">
+  <div class="numero">PA03 · PARCEIROS · POSTAR SÁB 26/12</div>
+  <h2>Parceiro: Helpme Suplementos</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Guto + representante</span><span class="tag meta">20 s</span><span class="tag meta">areia ou loja</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-3"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Quem treina sério cuida do que toma.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto com a coqueteleira.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT + HELPME</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>A Helpme Suplementos está com o CT. Loja em Copacabana e em Ipanema.</dd><dt class="t-img">Imagem / ação</dt><dd>Fachada da loja ou mesa de produtos.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>HELPME · COPACABANA E IPANEMA</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Vai conhecer a tenda deles no dia 16.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · TENDA 6</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Helpme Suplementos, parceira do CT. Copacabana: Av. N. Sra. de Copacabana, 1144. Ipanema: Visconde de Pirajá, 365B.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Sem promessa de resultado de suplemento.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-4">
+<div class="cab">
+  <div class="numero">PA04 · PARCEIROS · POSTAR QUA 30/12</div>
+  <h2>Parceiro: DUB óculos</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Edu ou Guto + representante</span><span class="tag meta">15 s</span><span class="tag meta">areia com sol</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-4"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Sol de janeiro no Leme. Vai encarar no olho?</dd><dt class="t-img">Imagem / ação</dt><dd>Edu apertando os olhos, coloca o óculos e muda a expressão. Corte seco.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT + DUB</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>A DUB chegou como parceira do CT.</dd><dt class="t-img">Imagem / ação</dt><dd>Close no óculos refletindo a quadra.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>DUB · @dub.dropurban</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Vem ver de perto no dia 16.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Óculos na cara e bola na areia. DUB com o CT. @dub.dropurban</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Transição de óculos costuma prender bem. Gravar 4 vezes.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-5">
+<div class="cab">
+  <div class="numero">PA05 · PARCEIROS · POSTAR SÁB 02/01</div>
+  <h2>Parceiro: Carretão</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Guto</span><span class="tag meta">15 s</span><span class="tag meta">restaurante ou areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-5"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Depois do jogo, o que vem?</dd><dt class="t-img">Imagem / ação</dt><dd>Guto limpa a areia do braço e olha com fome.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT + CARRETÃO</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Carretão, parceiro do CT.</dd><dt class="t-img">Imagem / ação</dt><dd>Mesa no restaurante.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CARRETÃO</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Marca quem paga o almoço.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>MARQUE QUEM PAGA</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Carretão com o CT Guto Dulinski. E quem perder o desafio paga o almoço?</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Já existe um Reel do Carretão montado e não publicado (pasta CRIATIVOS CT/CARRETAO): dá para usar antes. <span class="conf">[CONFIRMAR]</span> endereço e perfil.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-6">
+<div class="cab">
+  <div class="numero">PA06 · PARCEIROS · POSTAR SEG 04/01</div>
+  <h2>Parceiro: Val Redes</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Guto</span><span class="tag meta">15 s</span><span class="tag meta">montando a rede</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-6"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Sem isso aqui não tem jogo.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto puxa e testa a tensão da rede.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT + VAL REDES</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Val Redes, parceira do CT.</dd><dt class="t-img">Imagem / ação</dt><dd>Close na rede esticada com o mar atrás.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>VAL REDES</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Vem testar no dia 16.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Rede pronta. Val Redes com o CT Guto Dulinski.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> <span class="conf">[CONFIRMAR]</span> perfil da marca para marcar.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-7">
+<div class="cab">
+  <div class="numero">PA07 · PARCEIROS · POSTAR QUI 07/01</div>
+  <h2>Parceiro: Jack, Leme Beach Point 23</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Guto + Jack</span><span class="tag meta">20 s</span><span class="tag meta">barraca</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-7"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Jack, o que não pode faltar em dia de jogo?</dd><dt class="t-img">Imagem / ação</dt><dd>Jack responde do jeito dele, atrás da barraca.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT + BARRACA DO JACK</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>A barraca do Jack é parceira do CT aqui no Leme.</dd><dt class="t-img">Imagem / ação</dt><dd>Água de coco na mão, brinde.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>LEME BEACH POINT 23</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Te esperamos lá no dia 16.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Vizinho de areia e parceiro: Jack, Leme Beach Point 23.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Fala espontânea, sem decorar.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-8">
+<div class="cab">
+  <div class="numero">PA08 · PARCEIROS · POSTAR SEX 08/01</div>
+  <h2>Parceiros: Vôlei de Praia Oficial e Torneios de Vôlei de Praia</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Edu</span><span class="tag meta">20 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-8"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Quem vai contar essa história para o Brasil?</dd><dt class="t-img">Imagem / ação</dt><dd>Edu com o celular na mão, mostrando o site.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CT NA MÍDIA DO VÔLEI DE PRAIA</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>O Vôlei de Praia Oficial e o Torneios de Vôlei de Praia estão juntos com o CT.</dd><dt class="t-img">Imagem / ação</dt><dd>Gravação de tela dos dois sites.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>voleidepraiaoficial.com.br · torneiosvoleidepraia.com.br</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Segue para acompanhar a cobertura.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>SIGA A COBERTURA</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Cobertura da inauguração com o Vôlei de Praia Oficial e o Torneios de Vôlei de Praia.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Republicar também nos dois perfis.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-9">
+<div class="cab">
+  <div class="numero">PA09 · PARCEIROS · POSTAR SÁB 09/01, SE CONFIRMADO</div>
+  <h2>Parceiro: Coquetel Glam</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Representante + Guto</span><span class="tag meta">15 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-9"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>E na área VIP, o que vai ter?</dd><dt class="t-img">Imagem / ação</dt><dd>Mão levantando um copo colorido para a câmera.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>ÁREA VIP</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>A Coquetel Glam cuida do coquetel e da degustação na tenda 2.</dd><dt class="t-img">Imagem / ação</dt><dd>Preparo de um drink sem álcool.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>COQUETEL GLAM · TENDA 2</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Te vejo no dia 16.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Coquetel Glam na inauguração do CT.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> <span class="conf">[CONFIRMAR]</span> autorização para servir na areia. Mostrar só bebida sem álcool no vídeo.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="pa" data-id="pa-10">
+<div class="cab">
+  <div class="numero">PA10 · PARCEIROS · POSTAR DEPOIS DO OK DA SPORTGATHER</div>
+  <h2>Parceria: Guto embaixador SportGather</h2>
+  <div class="tags"><span class="tag s-exec">Parceiros</span><span class="tag meta">Guto sozinho</span><span class="tag meta">30 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="pa-10"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Tenho uma novidade: agora sou embaixador da SportGather.</dd><dt class="t-img">Imagem / ação</dt><dd>Guto em plano médio.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>EMBAIXADOR SPORTGATHER</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>É uma plataforma para academias, escolas, estúdios e espaços de esporte, com aplicativo para as pessoas encontrarem atividades na região.</dd><dt class="t-img">Imagem / ação</dt><dd>Sem outra marca no quadro.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>@ da SportGather</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Quer conhecer? Fala com eles pelo contato.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>CONHEÇA A SPORTGATHER</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Sou embaixador da SportGather. Parceria.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Regras do manual: não colocar logo do CT nem de outros parceiros junto, não prometer resultado e enviar para a SportGather aprovar antes de postar.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-1">
+<div class="cab">
+  <div class="numero">CD01 · CONTAGEM · POSTAR QUI 17/12</div>
+  <h2>Faltam 30 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">8 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-1"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Faltam trinta dias!</dd><dt class="t-img">Imagem / ação</dt><dd>Guto aparece de baixo do quadro, num pulo.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 30</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Segue a contagem.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Faltam 30 dias para a inauguração do CT Guto Dulinski.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Gravar os 12 vídeos de contagem seguidos, amanhã, mudando só a ação (e a camisa, se der).</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-2">
+<div class="cab">
+  <div class="numero">CD02 · CONTAGEM · POSTAR DOM 27/12</div>
+  <h2>Faltam 20 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">8 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-2"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Vinte dias! Já treinou o saque?</dd><dt class="t-img">Imagem / ação</dt><dd>Saque viagem em direção ao lado da câmera.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 20</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Corre treinar.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Faltam 20 dias.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Nunca sacar direto no celular.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-3">
+<div class="cab">
+  <div class="numero">CD03 · CONTAGEM · POSTAR SEX 01/01</div>
+  <h2>Faltam 15 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto + Edu</span><span class="tag meta">10 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-3"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Edu: Ano novo. Guto: CT novo! Faltam quinze dias.</dd><dt class="t-img">Imagem / ação</dt><dd>Os dois brindando com água de coco.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 15</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Feliz 2027!</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Feliz 2027. A primeira meta do ano: estar no Leme dia 16. Faltam 15 dias.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Vídeo de 1º de janeiro, gravar antes.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-4">
+<div class="cab">
+  <div class="numero">CD04 · CONTAGEM · POSTAR QUA 06/01</div>
+  <h2>Faltam 10 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">8 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-4"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Dez dias!</dd><dt class="t-img">Imagem / ação</dt><dd>Guto mostra os dez dedos e faz uma defesa mergulhando.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 10</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Não vai perder, né?</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Faltam 10 dias.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Mergulho só com areia fofa e limpa.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-5">
+<div class="cab">
+  <div class="numero">CD05 · CONTAGEM · POSTAR SÁB 09/01</div>
+  <h2>Falta 1 semana</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">8 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-5"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Sábado que vem é aqui!</dd><dt class="t-img">Imagem / ação</dt><dd>Guto aponta para o chão, depois abre os braços.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 7</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Chama a turma.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>SÁBADO QUE VEM</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Falta uma semana. Manda para o grupo.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Pedir compartilhamento nos stories.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-6">
+<div class="cab">
+  <div class="numero">CD06 · CONTAGEM · POSTAR DOM 10/01</div>
+  <h2>Faltam 6 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">6 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-6"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Seis!</dd><dt class="t-img">Imagem / ação</dt><dd>Seis toques rápidos na bola, corta no sexto.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 6</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Faltam 6 dias.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Sem fala além do número.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-7">
+<div class="cab">
+  <div class="numero">CD07 · CONTAGEM · POSTAR SEG 11/01</div>
+  <h2>Faltam 5 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Edu</span><span class="tag meta">6 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-7"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Cinco! E eu ainda não achei minha dupla.</dd><dt class="t-img">Imagem / ação</dt><dd>Edu olhando para os lados, sozinho.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 5</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>QUEM JOGA COM O EDU?</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Faltam 5 dias. Quem vai de dupla com o Edu?</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Humor puxa comentário.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-8">
+<div class="cab">
+  <div class="numero">CD08 · CONTAGEM · POSTAR TER 12/01</div>
+  <h2>Faltam 4 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">6 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-8"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Quatro dias!</dd><dt class="t-img">Imagem / ação</dt><dd>Cortada na rede.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 4</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Faltam 4 dias.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Câmera baixa, do outro lado da rede, protegida.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-9">
+<div class="cab">
+  <div class="numero">CD09 · CONTAGEM · POSTAR QUA 13/01</div>
+  <h2>Faltam 3 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">6 s</span><span class="tag meta">areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-9"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Três!</dd><dt class="t-img">Imagem / ação</dt><dd>Guto finca três bolas em fila na areia.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 3</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Faltam 3 dias.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Plano fixo.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-10">
+<div class="cab">
+  <div class="numero">CD10 · CONTAGEM · POSTAR QUI 14/01</div>
+  <h2>Faltam 2 dias</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto + professores</span><span class="tag meta">8 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-10"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Faltam dois dias!</dd><dt class="t-img">Imagem / ação</dt><dd>Todos juntos gritando e levantando a mão.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAM 2</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Time pronto. Faltam 2 dias.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Gravar quando a equipe estiver junta.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-11">
+<div class="cab">
+  <div class="numero">CD11 · CONTAGEM · POSTAR SEX 15/01</div>
+  <h2>É amanhã</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">10 s</span><span class="tag meta">areia no fim de tarde</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-11"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>É amanhã!</dd><dt class="t-img">Imagem / ação</dt><dd>Guto finca a bandeira ou a última bola na areia, pôr do sol atrás.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>É AMANHÃ</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Oito horas a gente começa.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>AMANHÃ · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>É amanhã. Av. Atlântica, 746, em frente ao Windsor Leme Hotel.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Se der, regravar na própria sexta com a montagem real.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="cd" data-id="cd-12">
+<div class="cab">
+  <div class="numero">CD12 · CONTAGEM · POSTAR SÁB 16/01, 7H</div>
+  <h2>É hoje</h2>
+  <div class="tags"><span class="tag s-vinculo">Contagem</span><span class="tag meta">Guto</span><span class="tag meta">10 s</span><span class="tag meta">arena montada</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="cd-12"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>É hoje!</dd><dt class="t-img">Imagem / ação</dt><dd>Selfie andando pela arena.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>É HOJE</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Vem para o Leme!</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>HOJE · AV. ATLÂNTICA, 746</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>É hoje! Cola no Leme.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Gravar e postar no dia, na hora. É o único que não se grava antes.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="vi" data-id="vi-1">
+<div class="cab">
+  <div class="numero">VI01 · VIRALIZAR · POSTAR SÁB 02/01</div>
+  <h2>Acerta o alvo: desafio do Guto</h2>
+  <div class="tags"><span class="tag s-carrossel">Viralizar</span><span class="tag meta">Guto</span><span class="tag meta">20 s</span><span class="tag meta">quadra com cone</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="vi-1"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Se eu errar, sorteio a vergonha.</dd><dt class="t-img">Imagem / ação</dt><dd>Cone do outro lado da quadra, Guto com a bola.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>ELE ACERTA DE PRIMEIRA?</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Uma tentativa só.</dd><dt class="t-img">Imagem / ação</dt><dd>Saque mirando o cone, sem cortar o caminho da bola.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>1 CHANCE</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Acha que faz igual? Dia 16 a quadra fica livre depois do torneio.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>MARQUE QUEM ERRARIA</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Uma chance. Marca quem acha que acerta.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Gravar várias vezes, mas publicar a verdade: se errar, o erro também rende.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="vi" data-id="vi-2">
+<div class="cab">
+  <div class="numero">VI02 · VIRALIZAR · POSTAR SEX 08/01</div>
+  <h2>Edu treinando para o torneio</h2>
+  <div class="tags"><span class="tag s-carrossel">Viralizar</span><span class="tag meta">Edu + Guto</span><span class="tag meta">30 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="vi-2"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Tenho uma semana para não passar vergonha.</dd><dt class="t-img">Imagem / ação</dt><dd>Edu levando uma bolada ou errando a recepção.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>1 SEMANA PARA O TORNEIO</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Guto corrige: braço firme, perna flexionada.</dd><dt class="t-img">Imagem / ação</dt><dd>Antes e depois da correção.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>DICA DO GUTO</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>E você, vai de dupla ou vai só assistir?</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>DUPLA OU TORCIDA?</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>O Desafio continua: agora para o side-out do dia 16.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Continua a série Desafio Edu, que o público já conhece.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="vi" data-id="vi-3">
+<div class="cab">
+  <div class="numero">VI03 · VIRALIZAR · POSTAR SEG 11/01</div>
+  <h2>Pai e filho, casal, amigos: quem vem com você</h2>
+  <div class="tags"><span class="tag s-carrossel">Viralizar</span><span class="tag meta">Alunos</span><span class="tag meta">20 s</span><span class="tag meta">quadra</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="vi-3"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Vim com o meu pai. Vim com a minha amiga.</dd><dt class="t-img">Imagem / ação</dt><dd>Várias duplas de alunos, uma frase cada.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>COM QUEM VOCÊ VAI?</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Dia 16 a gente vai.</dd><dt class="t-img">Imagem / ação</dt><dd>Cada dupla faz um toque e sai do quadro.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Marca quem vai com você.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>MARQUE SUA COMPANHIA</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Com quem você vai no dia 16? Marca aqui.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Pedir autorização de imagem; menor só com o responsável. Cada aluno repostando leva o vídeo para a rede dele.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="vi" data-id="vi-4">
+<div class="cab">
+  <div class="numero">VI04 · VIRALIZAR · POSTAR QUA 13/01</div>
+  <h2>25 anos de areia num minuto</h2>
+  <div class="tags"><span class="tag s-carrossel">Viralizar</span><span class="tag meta">Guto</span><span class="tag meta">45 s</span><span class="tag meta">sentado na areia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="vi-4"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Eu já ganhei muita coisa nessa areia. Faltava uma.</dd><dt class="t-img">Imagem / ação</dt><dd>Close no rosto, voz calma.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FALTAVA UMA COISA</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Mais de vinte títulos brasileiros, Rei dos Reis em 2003. Agora é a vez de ter a minha casa para ensinar quem está começando.</dd><dt class="t-img">Imagem / ação</dt><dd>Fotos antigas do acervo.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>MAIS DE 20 TÍTULOS BRASILEIROS</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Dia 16 eu quero você aqui.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>16/01 · LEME</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>A história que leva até o dia 16.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Deixar o Guto falar com as palavras dele; o texto é só o caminho.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="rf" data-id="rf-1">
+<div class="cab">
+  <div class="numero">RF01 · RETA FINAL · POSTAR SEX 15/01</div>
+  <h2>Montagem da arena</h2>
+  <div class="tags"><span class="tag s-lista">Reta final</span><span class="tag meta">Edu</span><span class="tag meta">20 s</span><span class="tag meta">arena</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="rf-1"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-fala">Fala</dt><dd>Olha como está ficando.</dd><dt class="t-img">Imagem / ação</dt><dd>Acelerado da montagem, mesmo ponto de câmera.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>A ARENA ESTÁ SUBINDO</dd><dt class="passo">MIOLO</dt><dt class="t-fala">Fala</dt><dd>Quadras, tendas, área VIP e ducha.</dd><dt class="t-img">Imagem / ação</dt><dd>Passeio pelas tendas.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>QUADRAS · TENDAS · VIP · DUCHA</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Amanhã, a partir das 8h.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>AMANHÃ</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Bastidores da montagem. Amanhã é o dia.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Deixar o celular no tripé filmando em time-lapse desde o início.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+<article class="card" data-s="rf" data-id="rf-2">
+<div class="cab">
+  <div class="numero">RF02 · RETA FINAL · POSTAR DOM 17/01</div>
+  <h2>Melhores momentos</h2>
+  <div class="tags"><span class="tag s-lista">Reta final</span><span class="tag meta">Edição</span><span class="tag meta">45 s</span><span class="tag meta">material do dia</span></div>
+  <div class="escolha"><label><input type="checkbox" data-id="rf-2"> Já gravado</label></div>
+</div>
+  <dl class="cena linha"><dt class="passo">GANCHO · primeiros 3 segundos</dt><dt class="t-img">Imagem / ação</dt><dd>Abertura, amistoso, desafios, torneio, quadra livre, abraço final.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>FOI ASSIM</dd><dt class="passo">FECHO COM CHAMADA</dt><dt class="t-fala">Fala</dt><dd>Obrigado, Leme! Quer jogar aqui toda semana? Chama no WhatsApp.</dd><dt class="t-tela">Texto na tela (a edição coloca)</dt><dd>(21) 96466-2000</dd></dl>
+<div class="naogrv"><div class="rot">Não é gravado</div>
+  <dl class="cena"><dt>Legenda do post</dt><dd>Obrigado a quem foi e aos parceiros. Turmas abertas: WhatsApp (21) 96466-2000.</dd></dl>
+  <div class="obs"><b>Como gravar e cuidados:</b> Escalar uma pessoa só para filmar o dia 16. Marcar todos os parceiros.</div></div>
+<div class="nota" data-ph="Acrescentar nota"></div>
+</article>
+</div>
+<footer>CT Guto Dulinski · Roteiros do lançamento · ES Soluções Web. Pontos marcados [CONFIRMAR] precisam de confirmação antes de gravar ou postar.</footer>
+<script>
+(function(){
+  var M = window.MKT || {};
+  var KEY = 'guto-gravado-v1';
+  var checks = {}, local = {}, pend = 0;
+  try { local = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) {}
+  checks = (M.csrf && M.checks) ? Object.assign({}, M.checks) : local;
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  var botoes = document.querySelectorAll('.filtro');
+  var filtro = 'todos';
+
+  function titulo(card){ var h = card.querySelector('h2'); return h ? h.textContent.trim() : ''; }
+  function codigo(card){ var n = card.querySelector('.numero'); return n ? n.textContent.split('·')[0].trim() : ''; }
+  function persist(){ try { localStorage.setItem(KEY, JSON.stringify(checks)); } catch(e) {} }
+  function aplicarFiltro(){
+    cards.forEach(function(c){
+      var id = c.getAttribute('data-id');
+      var ok = filtro === 'todos' || (filtro === 'escolhidos' ? !!checks[id] : c.getAttribute('data-s') === filtro);
+      c.hidden = !ok;
+    });
+  }
+  function render(){
+    var lista = document.getElementById('escolha-lista');
+    var vazia = document.getElementById('escolha-vazia');
+    var n = 0, h = '';
+    cards.forEach(function(c){
+      var id = c.getAttribute('data-id');
+      var on = !!checks[id];
+      var cb = c.querySelector('.escolha input');
+      if (cb) cb.checked = on;
+      c.classList.toggle('escolhido', on);
+      if (on) { n++; h += '<li><b>' + codigo(c).replace(/</g,'&lt;') + '</b> ' + titulo(c).replace(/</g,'&lt;') + '</li>'; }
+    });
+    lista.innerHTML = h; lista.hidden = !n; vazia.hidden = !!n;
+    document.getElementById('qtd').textContent = n;
+    aplicarFiltro();
+  }
+  function status(txt){ var s = document.getElementById('escolha-status'); if (s) s.textContent = txt; }
+  function enviar(obj){
+    if (!M.csrf) { return; }
+    pend++;
+    fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': M.csrf }, body: JSON.stringify(obj) })
+      .then(function(r){ if (!r.ok) throw new Error('x'); return r.json(); })
+      .then(function(){ status('Marcação salva para a equipe.'); })
+      .catch(function(){ status('Não salvou no servidor. Recarregue a página.'); })
+      .then(function(){ pend--; });
+  }
+  cards.forEach(function(c){
+    var cb = c.querySelector('.escolha input');
+    if (!cb) return;
+    cb.addEventListener('change', function(){
+      var id = c.getAttribute('data-id');
+      if (cb.checked) checks[id] = 1; else delete checks[id];
+      persist(); render();
+      var set = {}; set[id] = cb.checked ? 1 : 0;
+      enviar({ action: 'check', set: set });
+    });
+  });
+  document.getElementById('copiar-escolha').addEventListener('click', function(){
+    var linhas = [];
+    cards.forEach(function(c){ if (checks[c.getAttribute('data-id')]) linhas.push(codigo(c) + ' ' + titulo(c)); });
+    var txt = linhas.length ? 'Vídeos já gravados (' + linhas.length + '):\n' + linhas.join('\n') : 'Nada gravado ainda.';
+    try { navigator.clipboard.writeText(txt).then(function(){ status('Lista copiada.'); }, function(){ status('Não consegui copiar. Selecione a lista e copie.'); }); }
+    catch(e) { status('Não consegui copiar. Selecione a lista e copie.'); }
+  });
+  var armado = false;
+  document.getElementById('limpar-escolha').addEventListener('click', function(){
+    var b = this;
+    if (!armado) { armado = true; b.textContent = 'Toque de novo para limpar'; setTimeout(function(){ armado = false; b.textContent = 'Limpar marcações'; }, 4000); return; }
+    armado = false; b.textContent = 'Limpar marcações';
+    var set = {};
+    Object.keys(checks).forEach(function(k){ set[k] = 0; });
+    checks = {}; persist(); render();
+    if (Object.keys(set).length) enviar({ action: 'check', set: set });
+  });
+  botoes.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      botoes.forEach(function(b){ b.classList.remove('ativo'); });
+      btn.classList.add('ativo');
+      filtro = btn.getAttribute('data-f');
+      aplicarFiltro();
+    });
+  });
+  function sincronizar(){
+    if (!M.csrf || document.hidden || pend > 0) return;
+    fetch(location.pathname + '?checks=1', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+      if (pend > 0 || !d || !d.checks) return;
+      if (JSON.stringify(d.checks) !== JSON.stringify(checks)) { checks = d.checks; persist(); render(); }
+    }).catch(function(){});
+  }
+  setInterval(sincronizar, 15000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) sincronizar(); });
+  render();
+
+  try {
+    var K2 = 'guto-dia-v1';
+    var salvo = {};
+    try { salvo = JSON.parse(localStorage.getItem(K2) || '{}'); } catch(e) {}
+    document.querySelectorAll('.take input').forEach(function(cb){
+      cb.checked = !!salvo[cb.getAttribute('data-k')];
+      cb.addEventListener('change', function(){
+        salvo[cb.getAttribute('data-k')] = cb.checked;
+        try { localStorage.setItem(K2, JSON.stringify(salvo)); } catch(e) {}
+      });
+    });
+  } catch(e) {}
+})();
+</script>
+</body></html>
